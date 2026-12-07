@@ -1,6 +1,7 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
 import { store } from '../domain/store';
 import { useChat } from '../hooks/useChat';
+import { useKeyboardFit } from '../hooks/useKeyboardFit';
 import type { ChatMessage } from '../services/api';
 import { Icon, PATHS } from './icons';
 
@@ -26,6 +27,8 @@ export function ChatPanel() {
   const { messages, draft, setDraft, sending, error, ready, send } = useChat();
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  useKeyboardFit(card);
 
   useEffect(() => {
     const box = log.current;
@@ -50,7 +53,7 @@ export function ChatPanel() {
   };
 
   return (
-    <div className="chat-card">
+    <div ref={card} className="chat-card">
       <div className="chat-head">
         <span className="chat-avatar" aria-hidden="true"></span>
         <h2 className="chat-title">Converse com o atendimento</h2>

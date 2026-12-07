@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Atendimento } from '../src/pages/Atendimento';
 import { sendChatMessage, type ChatResult } from '../src/services/api';
@@ -212,5 +212,32 @@ describe('menu', () => {
     expect(order('.drawer-nav')).toEqual(['/', '/atendimento', '/contato', '/orcamento']);
     expect(order('.footer-links')).toEqual(['/', '/atendimento', '/contato', '/orcamento']);
     expect(document.body.textContent).not.toContain('Consultar OS');
+  });
+});
+
+describe('teclado do celular', () => {
+  it('encaixa o chat na área visível enquanto o teclado está aberto', () => {
+    const view = Object.assign(new EventTarget(), { height: window.innerHeight, offsetTop: 0, scale: 1 });
+    vi.stubGlobal('visualViewport', view);
+    vi.stubGlobal('scrollTo', vi.fn());
+    cleanup();
+    render(<Atendimento />);
+    const root = document.documentElement;
+    const resize = (height: number) => {
+      view.height = height;
+      view.dispatchEvent(new Event('resize'));
+    };
+
+    resize(window.innerHeight - 300);
+    expect(root.classList.contains('chat-keyboard')).toBe(false);
+
+    document.querySelector<HTMLTextAreaElement>('#chat-msg')!.focus();
+    resize(window.innerHeight - 300);
+    expect(root.classList.contains('chat-keyboard')).toBe(true);
+    expect(root.style.getPropertyValue('--vv-height')).toBe(`${window.innerHeight - 300}px`);
+
+    resize(window.innerHeight);
+    expect(root.classList.contains('chat-keyboard')).toBe(false);
+    vi.unstubAllGlobals();
   });
 });

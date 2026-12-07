@@ -396,6 +396,14 @@ a.footer-link:hover,a.footer-contact-item:hover{color:var(--on-night);text-decor
   .chat-suggestion{white-space:nowrap}
   .chat-composer{margin-top:8px}
 }
+@media(max-width:640px){
+  .chat-keyboard,.chat-keyboard body{overflow:hidden}
+  .chat-keyboard .chat-card{position:fixed;z-index:1000;top:var(--vv-top);left:0;right:0;height:var(--vv-height);overflow-y:auto;border:0;border-radius:0;padding:10px 12px}
+  .chat-keyboard .chat-log{flex:1;height:auto;min-height:70px}
+  .chat-keyboard .chat-suggestions,.chat-keyboard .chat-whatsapp{display:none}
+  .chat-keyboard .chat-card:has(.chat-msg--user) .chat-notice{display:none}
+  .chat-keyboard .chat-head,.chat-keyboard .chat-notice,.chat-keyboard .chat-composer{flex-shrink:0}
+}
 .order-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
 .order-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:26px 30px;background:var(--night);color:var(--on-night)}
 .order-header-id{font-family:var(--display);font-size:21px;line-height:1.2;color:var(--on-night-2);font-weight:600;letter-spacing:-.02em}
