@@ -1,7 +1,3 @@
-/* ====================================================
-   TVS Eletrônica — API Client
-   ===================================================== */
-
 const API = {
   OS_BASE: "https://gerenciamento.tvseletronica.com/api/",
   TIMEOUT: 60_000,
@@ -14,7 +10,6 @@ const API = {
         ...options,
         signal: controller.signal,
         headers: {
-          // FormData define o próprio Content-Type (multipart com boundary)
           ...(options.body instanceof FormData
             ? {}
             : { "Content-Type": "application/json" }),
@@ -52,7 +47,6 @@ const API = {
     }
   },
 
-  /* ---- WhatsApp (contato do site → WhatsApp da loja) ---- */
   async sendWhatsApp({ subject, name, phone, email, message, files = [] }) {
     const fd = new FormData();
     fd.append("subject", subject || "");
@@ -67,7 +61,6 @@ const API = {
     });
   },
 
-  /* ---- Service Orders ---- */
   async getServiceOrder(id, code) {
     return this._fetch(
       this.OS_BASE,
@@ -92,7 +85,6 @@ const API = {
 
 window.API = API;
 
-/* ---- Contact Form Handler (shared) ---- */
 async function handleContactForm({
   formId,
   btnId,
