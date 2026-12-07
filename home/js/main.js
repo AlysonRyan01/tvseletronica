@@ -1,8 +1,3 @@
-/* ================================================================
-   TVS Eletrônica — Main JS v2
-   ================================================================ */
-
-/* ---- Mobile Navigation ---- */
 (function () {
   const btn      = document.getElementById('hamburger');
   const drawer   = document.getElementById('mobile-drawer');
@@ -10,16 +5,22 @@
   const backdrop = document.getElementById('drawer-back');
   if (!btn || !drawer) return;
 
-  const open  = () => { drawer.classList.add('open'); btn.classList.add('open'); document.body.style.overflow = 'hidden'; };
-  const shut  = () => { drawer.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = ''; };
+  const toggle = on => {
+    drawer.classList.toggle('open', on);
+    btn.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    document.body.style.overflow = on ? 'hidden' : '';
+  };
+  const open = () => { toggle(true); close?.focus(); };
+  const shut = () => { if (!drawer.classList.contains('open')) return; toggle(false); btn.focus(); };
 
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   btn.addEventListener('click', open);
   close?.addEventListener('click', shut);
   backdrop?.addEventListener('click', shut);
   drawer.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', shut));
 })();
 
-/* ---- Active nav ---- */
 (function () {
   const path = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-link, .drawer-link').forEach(el => {
@@ -28,10 +29,12 @@
   });
 })();
 
-/* ---- Scroll reveal ---- */
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+
 (function () {
-  const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-  if (!els.length) return;
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length || calm) return;
+  document.documentElement.classList.add('js');
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -44,7 +47,6 @@
   els.forEach(el => io.observe(el));
 })();
 
-/* ---- Counter animation ---- */
 function animateCounter(el) {
   const target   = parseInt(el.dataset.target, 10);
   const duration = parseInt(el.dataset.duration || 1600, 10);
@@ -62,7 +64,7 @@ function animateCounter(el) {
 
 (function () {
   const els = document.querySelectorAll('[data-counter]');
-  if (!els.length) return;
+  if (!els.length || calm) return;
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) { animateCounter(e.target); io.unobserve(e.target); }
@@ -71,7 +73,6 @@ function animateCounter(el) {
   els.forEach(el => io.observe(el));
 })();
 
-/* ---- Toast ---- */
 const Toast = {
   _wrap() {
     let w = document.getElementById('toast-container');
@@ -91,7 +92,6 @@ const Toast = {
 };
 window.Toast = Toast;
 
-/* ---- Cooldown timer ---- */
 function startCooldown(btn, minutes = 2) {
   btn.disabled = true;
   let rem = minutes * 60;
@@ -109,7 +109,6 @@ function startCooldown(btn, minutes = 2) {
 }
 window.startCooldown = startCooldown;
 
-/* ---- File upload UI ---- */
 function initFileUpload(inputId, listId) {
   const inp = document.getElementById(inputId);
   const lst = document.getElementById(listId);
@@ -126,7 +125,6 @@ function initFileUpload(inputId, listId) {
 }
 window.initFileUpload = initFileUpload;
 
-/* ---- Modal ---- */
 const Modal = {
   show(id) { const el=document.getElementById(id); if(el) el.style.display='flex'; },
   hide(id) { const el=document.getElementById(id); if(el) el.style.display='none'; },

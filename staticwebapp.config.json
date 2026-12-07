@@ -1,13 +1,14 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/img/*", "/css/*", "/js/*", "*.ico", "*.svg", "*.png", "*.jpg", "*.webp", "*.woff2"]
+    "exclude": ["/img/*", "/css/*", "/fonts/*", "/js/*", "/assets/*", "*.ico", "*.svg", "*.png", "*.jpg", "*.webp", "*.woff2"]
   },
   "routes": [
     { "route": "/contato",      "rewrite": "/contato.html" },
     { "route": "/orcamento",    "rewrite": "/orcamento.html" },
-    { "route": "/consultar-os", "rewrite": "/consultar-os.html" },
-    { "route": "/consultar",    "rewrite": "/consultar.html" }
+    { "route": "/consultar-os", "redirect": "/contato", "statusCode": 301 },
+    { "route": "/consultar",    "rewrite": "/consultar.html" },
+    { "route": "/atendimento",  "rewrite": "/atendimento.html" }
   ],
   "responseOverrides": {
     "404": { "rewrite": "/index.html", "statusCode": 200 }

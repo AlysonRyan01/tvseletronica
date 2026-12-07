@@ -1,0 +1,11 @@
+{
+  "name": "tvseletronica",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm test --prefix pages",
+    "build": "node scripts/build-site.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": { "node": ">=22.22.2" }
+}
