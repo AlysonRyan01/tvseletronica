@@ -349,6 +349,7 @@ a.footer-link:hover,a.footer-contact-item:hover{color:var(--on-night);text-decor
 @keyframes chat-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
 .chat-msg--assistant{align-self:flex-start;background:#f1efea;border-bottom-left-radius:6px}
 .chat-msg--user{align-self:flex-end;background:var(--ink);color:var(--white);border-bottom-right-radius:6px}
+.chat-msg a{color:var(--red);font-weight:600;text-decoration:underline}
 .chat-typing{padding:13px}
 .chat-dots{display:flex;gap:4px}
 .chat-dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:chat-dot .9s ease-in-out infinite}

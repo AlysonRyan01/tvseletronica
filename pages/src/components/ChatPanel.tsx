@@ -13,12 +13,22 @@ const SUGGESTIONS = [
   'O orçamento é gratuito?',
   'Fazem laudo para seguradora?',
 ];
+const STORE_LINK = /(?<![\w./-])((?:https:\/\/)?wa\.me\/5541992744920(?![\w/?#-]))/;
+
+const linked = (text: string) =>
+  text.split(STORE_LINK).map((part, index) =>
+    index % 2 ? (
+      <a key={index} href={store.whatsappHref} target="_blank" rel="noopener">Clique aqui para conversar pelo WhatsApp</a>
+    ) : (
+      part
+    ),
+  );
 
 function Bubble({ role, text }: ChatMessage) {
   return (
     <div className={`chat-msg chat-msg--${role}`}>
       <span className="chat-sr">{role === 'user' ? 'Você:' : 'Atendimento:'}</span>
-      <span className="chat-text">{text}</span>
+      <span className="chat-text">{role === 'assistant' ? linked(text) : text}</span>
     </div>
   );
 }

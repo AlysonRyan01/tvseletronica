@@ -124,6 +124,26 @@ describe('conversa', () => {
     expect(log().querySelector('img, b, a')).toBeNull();
   });
 
+  it('deixa clicável o WhatsApp da loja nas respostas', async () => {
+    answer('Chame em https://wa.me/5541992744920. Ou wa.me/5541992744920');
+    await ask('https://wa.me/5541992744920');
+    const links = [...log().querySelectorAll('a')];
+    expect(links.map((a) => a.textContent)).toEqual(['Clique aqui para conversar pelo WhatsApp', 'Clique aqui para conversar pelo WhatsApp']);
+    for (const link of links) {
+      expect(link.getAttribute('href')).toBe('https://wa.me/5541992744920');
+      expect(link.getAttribute('target')).toBe('_blank');
+    }
+    expect(bubbles().at(-1)).toBe('Chame em Clique aqui para conversar pelo WhatsApp. Ou Clique aqui para conversar pelo WhatsApp');
+  });
+
+  it('não cria link para outro endereço', async () => {
+    const reply = 'https://golpe.example https://wa.me/5541000000000 https://wa.me/55419927449201 golpe.example/wa.me/5541992744920';
+    answer(reply);
+    await ask('oi');
+    expect(log().querySelector('a')).toBeNull();
+    expect(bubbles().at(-1)).toBe(reply);
+  });
+
   it('não grava nada no aparelho', async () => {
     answer('ok');
     await ask('segredo');
